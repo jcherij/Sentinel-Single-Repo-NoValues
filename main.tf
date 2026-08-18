@@ -447,3 +447,9 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
     Tier        = "1"
   }
 }
+
+resource "aws_lambda_provisioned_concurrency_config" "rule_evaluator_concurrency" {
+  function_name                     = aws_lambda_function.rule_evaluator.function_name
+  provisioned_concurrent_executions = 100
+  qualifier                         = aws_lambda_function.rule_evaluator.version
+}
